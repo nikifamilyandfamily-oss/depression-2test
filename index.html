@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Самодиагностика: клиническая депрессия</title>
+        <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #e4e6eb; /* Светлый текст */
+            background-color: #1a1b1e; /* Темный фон */
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background-color: #25262b; /* Темная карточка */
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+        }
+        h1 {
+            color: #e4e6eb;
+            font-size: 1.75em;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        .intro {
+            font-size: 1.02em;
+            color: #b0b3b8;
+            margin-bottom: 24px;
+            background: #2f3036; /* Темный инфоблок */
+            padding: 18px 22px;
+            border-radius: 8px;
+        }
+        .crisis-box {
+            background-color: #3a2e2e; /* Темный красный фон */
+            border-left: 5px solid #e74c3c;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.97em;
+            color: #e4e6eb;
+        }
+        .crisis-box strong { color: #ff6b6b; }
+        .progress-bar-wrapper {
+            background: #3a3b40;
+            border-radius: 20px;
+            height: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+        .progress-label {
+            font-size: 0.85em;
+            color: #8a8d93;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .section-title {
+            font-size: 1.05em;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin: 36px 0 16px;
+            padding-left: 12px;
+            border-left: 4px solid #e74c3c;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .question-block {
+            background: #2f3036;
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-bottom: 14px;
+            border: 1px solid #3a3b40;
+            transition: all 0.25s;
+        }
+        .question-block.answered { background: #25262b; border-color: #4d4f56; }
+        .question-block.sensitive { border-color: #c0392b; background: #342a2a; }
+        .sensitive-label {
+            font-size: 0.8em;
+            color: #ff6b6b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .question-header { display: flex; align-items: flex-start; gap: 10px; }
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 0.78em;
+            font-weight: 700;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .question-text { font-size: 0.98em; color: #e4e6eb; font-weight: 500; flex: 1; }
+        .question-note { font-size: 0.82em; color: #8a8d93; margin-top: 8px; font-style: italic; }
+
+        .options-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+        .opt-btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 10px 12px;
+            border: 2px solid #4d4f56;
+            border-radius: 8px;
+            background: #3a3b40;
+            font-size: 0.88em;
+            color: #b0b3b8;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .opt-btn:hover { border-color: #e74c3c; color: #ff6b6b; background: #42434a; }
+        
+        /* Цвета ответов адаптированы под темную тему */
+        .opt-btn.sel-0 { background: #1f2d24; border-color: #27ae60; color: #2ecc71; font-weight: 600; }
+        .opt-btn.sel-1 { background: #2d2a1c; border-color: #f1c40f; color: #f1c40f; font-weight: 600; }
+        .opt-btn.sel-2 { background: #2e2418; border-color: #e67e22; color: #e67e22; font-weight: 600; }
+        .opt-btn.sel-3 { background: #2c1c1b; border-color: #e74c3c; color: #ff6b6b; font-weight: 600; }
+
+        /* Slider */
+        .slider-container { margin-top: 14px; }
+        .slider-value { text-align: center; font-weight: 700; font-size: 1.1em; color: #ff6b6b; margin-bottom: 6px; }
+        input[type="range"] {
+            width: 100%; -webkit-appearance: none;
+            height: 8px; background: #4d4f56;
+            border-radius: 4px; outline: none; cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 22px; height: 22px;
+            background: #e74c3c; border-radius: 50%;
+            border: 3px solid #1a1b1e; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px; height: 22px; background: #e74c3c;
+            border-radius: 50%; border: 3px solid #1a1b1e;
+        }
+        .slider-labels { display: flex; justify-content: space-between; font-size: 0.8em; color: #8a8d93; margin-top: 5px; }
+
+        .submit-area { margin-top: 40px; text-align: center; }
+        .submit-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #fff; border: none;
+            padding: 16px 48px; border-radius: 30px;
+            font-size: 1.05em; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+            transition: opacity 0.2s, transform 0.2s;
+            box-shadow: 0 4px 16px rgba(231,76,60,0.3);
+        }
+        .submit-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .submit-btn:disabled { background: #4d4f56; box-shadow: none; cursor: not-allowed; transform: none; color: #8a8d93; }
+
+        /* RESULTS */
+        .result-section { display: none; margin-top: 50px; padding-top: 40px; border-top: 2px solid #3a3b40; }
+
+        .suicide-alert {
+            display: none; background: #6e1f1a; color: #fff;
+            padding: 20px 24px; border-radius: 10px; margin-bottom: 24px;
+            border: 1px solid #922b21;
+        }
+        .suicide-alert strong { display: block; font-size: 1.1em; margin-bottom: 8px; color: #ff9999; }
+
+        .validity-warning {
+            background: #2f3036; border: 1px dashed #5a5c63;
+            padding: 15px; border-radius: 8px;
+            margin-bottom: 16px; color: #b0b3b8; font-size: 0.9em;
+        }
+        .cross-flag {
+            background: #3d3422; padding: 12px 16px;
+            border-radius: 8px; margin-bottom: 12px;
+            font-size: 0.9em; color: #ffcc66;
+            border: 1px solid #5e4f25;
+        }
+
+        .scale-wrapper { margin: 28px 0 36px; }
+        .scale-bar {
+            position: relative; height: 28px; border-radius: 14px;
+            background: linear-gradient(90deg, #27ae60 0%, #f1c40f 35%, #e67e22 60%, #e74c3c 80%, #922b21 100%);
+            margin-bottom: 8px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .scale-pointer {
+            position: absolute; top: -10px;
+            transform: translateX(-50%);
+            transition: left 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .scale-pointer::before {
+            content: ''; display: block;
+            width: 14px; height: 14px;
+            background: #1a1b1e; border: 3px solid #ffffff; /* Белый указатель для темной темы */
+            border-radius: 50%; margin: 0 auto;
+        }
+        .scale-pointer::after {
+            content: ''; display: block;
+            width: 2px; height: 46px;
+            background: #ffffff; margin: 0 auto;
+        }
+        .scale-labels {
+            display: flex; justify-content: space-between;
+            font-size: 0.78em; color: #8a8d93; margin-top: 54px;
+        }
+        .scale-score-display { text-align: center; margin-top: 16px; font-size: 0.95em; color: #b0b3b8; }
+        .scale-score-display span { font-weight: 700; font-size: 1.2em; color: #ffffff; }
+
+        .result-card { border-radius: 12px; padding: 28px 30px; margin-bottom: 24px; border-left: 6px solid; }
+        .result-card.level-0 { background: #1f2d24; border-color: #27ae60; }
+        .result-card.level-1 { background: #2d2a1c; border-color: #f1c40f; }
+        .result-card.level-2 { background: #2e2418; border-color: #e67e22; }
+        .result-card.level-3 { background: #2c1c1b; border-color: #e74c3c; }
+        .result-card.level-4 { background: #251615; border-color: #922b21; }
+        
+        .result-level-name { font-size: 1.25em; font-weight: 700; margin-bottom: 12px; }
+        .result-card.level-0 .result-level-name { color: #2ecc71; }
+        .result-card.level-1 .result-level-name { color: #f1c40f; }
+        .result-card.level-2 .result-level-name { color: #e67e22; }
+        .result-card.level-3 .result-level-name { color: #ff6b6b; }
+        .result-card.level-4 .result-level-name { color: #ff9999; }
+        .result-description { font-size: 0.97em; color: #e4e6eb; line-height: 1.7; margin-bottom: 12px; }
+
+        .cat-row { display: flex; align-items: center; margin-bottom: 12px; gap: 12px; }
+        .cat-name { width: 230px; flex-shrink: 0; font-size: 0.88em; color: #b0b3b8; }
+        .cat-bar-bg { flex: 1; background: #3a3b40; border-radius: 6px; height: 10px; overflow: hidden; }
+        .cat-bar-fill { height: 100%; border-radius: 6px; transition: width 1s ease; width: 0%; }
+        .cat-score-label { font-size: 0.85em; color: #8a8d93; width: 42px; text-align: right; flex-shrink: 0; }
+
+        .recommendations { background: #2f3036; border-radius: 10px; padding: 24px 26px; margin-top: 24px; }
+        .recommendations h3 { font-size: 1.05em; color: #e4e6eb; margin-bottom: 14px; }
+        .recommendations ul { padding-left: 18px; }
+        .recommendations li { margin-bottom: 8px; font-size: 0.95em; color: #b0b3b8; }
+
+        .restart-btn {
+            background: transparent; border: 2px solid #4d4f56;
+            color: #b0b3b8; padding: 10px 28px;
+            border-radius: 20px; font-size: 0.92em;
+            cursor: pointer; font-family: inherit;
+            margin-top: 20px; transition: all 0.2s;
+        }
+        .restart-btn:hover { border-color: #8a8d93; color: #ffffff; }
+
+        .footer-note {
+            margin-top: 40px; padding-top: 20px;
+            border-top: 1px solid #3a3b40;
+            font-size: 0.85em; color: #8a8d93; text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 28px 20px; }
+            .cat-name { width: 130px; font-size: 0.82em; }
+            .opt-btn { min-width: 80px; font-size: 0.82em; padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Самодиагностика: клиническая депрессия</h1>
+
+    <div class="intro">
+        <p>Этот опросник поможет разобраться, связано ли ваше состояние с <strong>обычным переутомлением</strong> или имеет признаки <strong>клинической депрессии</strong>. Отвечайте честно — результат видите только вы.</p>
+        <p style="margin-top:10px;">По каждому вопросу выберите <strong>вариант</strong>, который лучше всего описывает ваше состояние <strong>за последние две недели</strong>.</p>
+    </div>
+
+    <div class="crisis-box">
+        <strong>⚠ Если прямо сейчас вам угрожает опасность:</strong> позвоните на телефон доверия <strong>8-800-2000-122</strong> (бесплатно, круглосуточно, РФ).
+    </div>
+
+    <div class="progress-bar-wrapper">
+        <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">Отвечено: 0 / 30</div>
+
+    <form id="testForm"></form>
+
+    <div class="submit-area">
+        <button class="submit-btn" id="submitBtn" onclick="calculateResults()" disabled>Показать результат</button>
+    </div>
+
+    <!-- РЕЗУЛЬТАТ -->
+    <div class="result-section" id="resultSection">
+        <div class="suicide-alert" id="suicideAlert">
+            <strong>⚠ Требуется немедленная поддержка</strong>
+            Ваши ответы указывают на наличие серьёзных мыслей о причинении себе вреда. Пожалуйста, позвоните прямо сейчас: <strong>8-800-2000-122</strong> (бесплатно, круглосуточно). Вы не одни.
+        </div>
+
+        <div id="validityBlock"></div>
+        <div id="crossCheckBlock"></div>
+
+        <div style="font-size:1.5em; font-weight:700; color:#2c3e50; margin-bottom:24px;">Ваш результат</div>
+
+        <div class="scale-wrapper">
+            <div class="scale-bar">
+                <div class="scale-pointer" id="scalePointer" style="left: 0%"></div>
+            </div>
+            <div class="scale-labels">
+                <span>Норма</span><span>Лёгкая</span><span>Умеренная</span><span>Тяжёлая</span><span>Крайне тяжёлая</span>
+            </div>
+            <div class="scale-score-display">Взвешенный индекс: <span id="scoreDisplay">0</span>%</div>
+        </div>
+
+        <div id="resultCard"></div>
+
+        <div class="recommendations" id="recommendationsBlock" style="display:none;">
+            <h3>Рекомендации</h3>
+            <ul id="recsList"></ul>
+        </div>
+
+        <div style="margin-top:28px;">
+            <h3 style="font-size:1.05em; color:#2c3e50; margin-bottom:16px;">Профиль симптомов по кластерам:</h3>
+            <div id="categoriesBreakdown"></div>
+        </div>
+
+        <div style="text-align:center;">
+            <button class="restart-btn" onclick="restartTest()">↩ Пройти тест заново</button>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        Данный опросник носит информационный характер и не заменяет консультацию врача-психиатра или психотерапевта. Точный диагноз может поставить только специалист.
+    </div>
+</div>
+
+<script>
+// ============================================================
+// БАЗА ВОПРОСОВ — 30 клинических вопросов
+// ============================================================
+// Кластеры и их веса:
+//   anhedonia   — ангедония                (вес 1.5)
+//   mood        — настроение/аффект         (вес 1.3)
+//   cognitive   — когнитивные симптомы      (вес 1.2)
+//   suicide     — суицидальность            (вес 2.0)
+//   somatic     — соматические симптомы     (вес 1.0)
+//   social      — социальное функционир.   (вес 1.0)
+//   temporal    — длительность/динамика     (вес 1.1)
+//   validity    — шкала достоверности       (вес 0, коррекция)
+//   cross_mood  — перекрёстная к mood       (вес 0, только проверка)
+//   cross_anh   — перекрёстная к anhedonia  (вес 0, только проверка)
+
+const questionBank = [
+
+    // ── БЛОК 1: ДЛИТЕЛЬНОСТЬ И ДИНАМИКА (temporal, вес 1.1) ──────────────
+    {
+        id: 1, type: 'freq', cluster: 'temporal', weight: 1.1,
+        section: '1. Длительность и динамика состояния',
+        text: 'Как долго вы ощущаете подавленность, внутреннюю пустоту или нежелание жить?',
+        options: [
+            { text: 'Несколько дней', score: 0 },
+            { text: '1–2 недели', score: 1 },
+            { text: 'Более 2 недель', score: 2 },
+            { text: 'Несколько месяцев и дольше', score: 3 }
+        ]
+    },
+    {
+        id: 2, type: 'freq', cluster: 'temporal', weight: 1.1,
+        text: 'Приносит ли вам отдых (долгий сон, выходные, смена обстановки) хотя бы временное заметное облегчение?',
+        note: 'При истинной депрессии отдых не восстанавливает.',
+        options: [
+            { text: 'Да, становится значительно лучше', score: 0 },
+            { text: 'Немного лучше, но ненадолго', score: 1 },
+            { text: 'Почти не помогает', score: 2 },
+            { text: 'Нет, не помогает совсем', score: 3 }
+        ]
+    },
+    {
+        id: 3, type: 'freq', cluster: 'temporal', weight: 1.1,
+        text: 'Замечаете ли вы ухудшение по утрам — подъём даётся труднее всего, и именно утром состояние хуже?',
+        note: 'Ухудшение по утрам — классический признак эндогенной депрессии.',
+        options: [
+            { text: 'Нет, утром не хуже', score: 0 },
+            { text: 'Иногда утром чуть тяжелее', score: 1 },
+            { text: 'Часто — утром хуже всего', score: 2 },
+            { text: 'Да, каждое утро — самое тяжёлое время суток', score: 3 }
+        ]
+    },
+
+    // ── БЛОК 2: АНГЕДОНИЯ (anhedonia, вес 1.5) ───────────────────────────
+    {
+        id: 4, type: 'freq', cluster: 'anhedonia', weight: 1.5,
+        section: '2. Потеря удовольствия (ангедония)',
+        text: 'Насколько вы способны получать искреннее удовольствие от занятий, которые раньше очень любили?',
+        options: [
+            { text: 'Так же, как раньше', score: 0 },
+            { text: 'Немного меньше, чем раньше', score: 1 },
+            { text: 'Почти не получаю удовольствия', score: 2 },
+            { text: 'Всё стало безразличным и пустым', score: 3 }
+        ]
+    },
+    {
+        id: 5, type: 'freq', cluster: 'anhedonia', weight: 1.5,
+        text: 'Реагируете ли вы эмоционально на хорошие новости или приятные события?',
+        options: [
+            { text: 'Да, радуюсь нормально', score: 0 },
+            { text: 'Слабее, чем раньше', score: 1 },
+            { text: 'Почти не реагирую', score: 2 },
+            { text: 'Полное равнодушие даже к лучшим новостям', score: 3 }
+        ]
+    },
+    {
+        id: 6, type: 'choice', cluster: 'anhedonia', weight: 1.5,
+        text: 'Какое из утверждений точнее описывает ваше отношение к будущим событиям и планам?',
+        options: [
+            { text: 'Я жду некоторых будущих событий с интересом или предвкушением', score: 0 },
+            { text: 'Будущее кажется мне пустым — мне не интересно ничего, что ещё впереди', score: 3 }
+        ]
+    },
+
+    // ── БЛОК 3: НАСТРОЕНИЕ / АФФЕКТ (mood, вес 1.3) ─────────────────────
+    {
+        id: 7, type: 'freq', cluster: 'mood', weight: 1.3,
+        section: '3. Эмоциональное состояние',
+        text: 'Ощущаете ли вы внутреннюю «заморозку» — полное онемение чувств, эмоциональную пустоту?',
+        options: [
+            { text: 'Нет, чувства живые', score: 0 },
+            { text: 'Иногда чувствую притупление', score: 1 },
+            { text: 'Часто — как будто стеклянная стена', score: 2 },
+            { text: 'Постоянная пустота, чувства почти не ощущаются', score: 3 }
+        ]
+    },
+    {
+        id: 8, type: 'freq', cluster: 'mood', weight: 1.3,
+        text: 'Как часто вас охватывает чувство вины или стыда без конкретной причины, или за само ваше «плохое» состояние?',
+        options: [
+            { text: 'Не охватывает', score: 0 },
+            { text: 'Иногда', score: 1 },
+            { text: 'Часто', score: 2 },
+            { text: 'Почти постоянно', score: 3 }
+        ]
+    },
+    {
+        id: 9, type: 'freq', cluster: 'mood', weight: 1.3,
+        text: 'Насколько часто вы ощущаете себя никому не нужным, обузой для окружающих?',
+        options: [
+            { text: 'Не ощущаю', score: 0 },
+            { text: 'Иногда мелькает такая мысль', score: 1 },
+            { text: 'Часто так думаю', score: 2 },
+            { text: 'Убеждён(а) в этом практически постоянно', score: 3 }
+        ]
+    },
+    {
+        id: 10, type: 'freq', cluster: 'mood', weight: 1.3,
+        text: 'Понимаете ли вы умом, что объективных причин для такой глубокой тоски сейчас нет, но чувство всё равно не проходит?',
+        note: '«Эндогенность» — тоска без внешней причины — важный диагностический признак.',
+        options: [
+            { text: 'Нет, есть чёткие внешние причины', score: 0 },
+            { text: 'Причины есть, но они не объясняют такую глубину', score: 1 },
+            { text: 'Да, часто тоска приходит без причины', score: 2 },
+            { text: 'Да, тоска беспричинная и неотступная', score: 3 }
+        ]
+    },
+
+    // ── БЛОК 4: КОГНИТИВНЫЕ СИМПТОМЫ (cognitive, вес 1.2) ────────────────
+    {
+        id: 11, type: 'freq', cluster: 'cognitive', weight: 1.2,
+        section: '4. Мышление и восприятие',
+        text: 'Насколько вам трудно сосредоточиться на простых повседневных задачах?',
+        options: [
+            { text: 'Не трудно, как обычно', score: 0 },
+            { text: 'Немного сложнее, чем раньше', score: 1 },
+            { text: 'Заметно сложнее', score: 2 },
+            { text: 'Почти невозможно сконцентрироваться', score: 3 }
+        ]
+    },
+    {
+        id: 12, type: 'freq', cluster: 'cognitive', weight: 1.2,
+        text: 'Замечаете ли вы ухудшение памяти — трудно вспомнить недавние события, слова, договорённости?',
+        options: [
+            { text: 'Нет, память в норме', score: 0 },
+            { text: 'Немного хуже', score: 1 },
+            { text: 'Заметно ухудшилась', score: 2 },
+            { text: 'Очень плохая память, меня это пугает', score: 3 }
+        ]
+    },
+    {
+        id: 13, type: 'freq', cluster: 'cognitive', weight: 1.2,
+        text: 'Кажется ли вам, что мысли «вязкие», медленные — как будто голова «не варит»?',
+        options: [
+            { text: 'Нет, мышление нормальное', score: 0 },
+            { text: 'Иногда', score: 1 },
+            { text: 'Часто', score: 2 },
+            { text: 'Постоянно, и это заметно окружающим', score: 3 }
+        ]
+    },
+    {
+        id: 14, type: 'freq', cluster: 'cognitive', weight: 1.2,
+        text: 'Видите ли вы будущее преимущественно в «чёрных» тонах, без надежды на изменения к лучшему?',
+        options: [
+            { text: 'Нет, вижу перспективы', score: 0 },
+            { text: 'Временами так думаю', score: 1 },
+            { text: 'Часто кажется, что надежды нет', score: 2 },
+            { text: 'Будущее кажется абсолютно безнадёжным', score: 3 }
+        ]
+    },
+    {
+        id: 15, type: 'freq', cluster: 'cognitive', weight: 1.2,
+        text: 'Ощущаете ли вы, что смотрите на себя и мир «через стекло» или как бы со стороны — как посторонний наблюдатель?',
+        note: 'Дереализация и деперсонализация — частые спутники тяжёлой депрессии.',
+        options: [
+            { text: 'Нет', score: 0 },
+            { text: 'Иногда, слабо', score: 1 },
+            { text: 'Достаточно часто', score: 2 },
+            { text: 'Почти постоянно', score: 3 }
+        ]
+    },
+
+    // ── БЛОК 5: СОМАТИЧЕСКИЕ СИМПТОМЫ (somatic, вес 1.0) ────────────────
+    {
+        id: 16, type: 'freq', cluster: 'somatic', weight: 1.0,
+        section: '5. Физические проявления',
+        text: 'Как изменился ваш сон за последние две недели?',
+        options: [
+            { text: 'Сплю нормально', score: 0 },
+            { text: 'Небольшие нарушения', score: 1 },
+            { text: 'Бессонница или сплю слишком много', score: 2 },
+            { text: 'Тяжёлые нарушения сна каждую ночь', score: 3 }
+        ]
+    },
+    {
+        id: 17, type: 'freq', cluster: 'somatic', weight: 1.0,
+        text: 'Как изменился ваш аппетит?',
+        options: [
+            { text: 'Не изменился', score: 0 },
+            { text: 'Немного изменился', score: 1 },
+            { text: 'Заметно снизился или усилился', score: 2 },
+            { text: 'Почти не ем, или ем бесконтрольно', score: 3 }
+        ]
+    },
+    {
+        id: 18, type: 'slider', cluster: 'somatic', weight: 1.0,
+        text: 'Оцените уровень хронической физической усталости, которую вы ощущаете даже без нагрузки.',
+        min: 0, max: 10,
+        sliderLabels: ['0 — Усталости нет', '10 — Постоянная тяжесть в теле']
+    },
+    {
+        id: 19, type: 'freq', cluster: 'somatic', weight: 1.0,
+        text: 'Беспокоят ли вас необъяснимые боли (голова, грудь, живот, спина), для которых врачи не находят физической причины?',
+        note: 'Соматизация — проявление психологической боли через тело.',
+        options: [
+            { text: 'Нет', score: 0 },
+            { text: 'Иногда', score: 1 },
+            { text: 'Часто', score: 2 },
+            { text: 'Постоянно, это мешает жизни', score: 3 }
+        ]
+    },
+
+    // ── БЛОК 6: СОЦИАЛЬНОЕ ФУНКЦИОНИРОВАНИЕ (social, вес 1.0) ────────────
+    {
+        id: 20, type: 'freq', cluster: 'social', weight: 1.0,
+        section: '6. Социальное функционирование',
+        text: 'Насколько трудно вам поддерживать даже минимальное общение с близкими людьми?',
+        options: [
+            { text: 'Общаюсь нормально', score: 0 },
+            { text: 'Немного сложнее, чем раньше', score: 1 },
+            { text: 'Избегаю большинства контактов', score: 2 },
+            { text: 'Полностью изолировался(ась), нет сил ни на кого', score: 3 }
+        ]
+    },
+    {
+        id: 21, type: 'freq', cluster: 'social', weight: 1.0,
+        text: 'Насколько вам трудно справляться с базовым самообслуживанием (гигиена, приготовление еды, уборка)?',
+        options: [
+            { text: 'Не трудно, всё как обычно', score: 0 },
+            { text: 'Иногда приходится заставлять себя', score: 1 },
+            { text: 'Часто не нахожу сил', score: 2 },
+            { text: 'Базовый уход за собой стал огромной проблемой', score: 3 }
+        ]
+    },
+    {
+        id: 22, type: 'freq', cluster: 'social', weight: 1.0,
+        text: 'Как изменилась ваша способность работать или учиться по сравнению с прежним уровнем?',
+        options: [
+            { text: 'Справляюсь так же', score: 0 },
+            { text: 'Стало чуть сложнее', score: 1 },
+            { text: 'Значительно хуже, много что не успеваю', score: 2 },
+            { text: 'Фактически не могу работать или учиться', score: 3 }
+        ]
+    },
+
+    // ── БЛОК 7: СУИЦИДАЛЬНОСТЬ (suicide, вес 2.0) ────────────────────────
+    {
+        id: 23, type: 'freq', cluster: 'suicide', weight: 2.0,
+        section: '7. Мысли о жизни и смерти',
+        sensitive: true,
+        text: 'Насколько часто возникают мысли о том, что жить не хочется (без конкретных планов причинить себе вред)?',
+        options: [
+            { text: 'Не возникают', score: 0, flag: null },
+            { text: 'Иногда мелькает мысль', score: 1, flag: null },
+            { text: 'Часто', score: 2, flag: 'passive' },
+            { text: 'Почти постоянно', score: 3, flag: 'passive' }
+        ]
+    },
+    {
+        id: 24, type: 'choice', cluster: 'suicide', weight: 2.0,
+        sensitive: true,
+        text: 'Возникали ли у вас мысли о конкретных способах или планах причинить себе вред или уйти из жизни?',
+        options: [
+            { text: 'Нет, конкретных мыслей или плана не было', score: 0, flag: null },
+            { text: 'Да, я думал(а) о конкретных способах или у меня есть план', score: 3, flag: 'active' }
+        ]
+    },
+    {
+        id: 25, type: 'freq', cluster: 'suicide', weight: 2.0,
+        sensitive: true,
+        text: 'Кажется ли вам, что из вашей ситуации объективно нет никакого выхода и ничего не изменится?',
+        options: [
+            { text: 'Нет, вижу пути', score: 0, flag: null },
+            { text: 'Иногда так кажется', score: 1, flag: null },
+            { text: 'Часто кажется, что выхода нет', score: 2, flag: 'passive' },
+            { text: 'Убеждён(а) — выхода нет', score: 3, flag: 'passive' }
+        ]
+    },
+
+    // ── БЛОК 8: ШКАЛА ДОСТОВЕРНОСТИ (validity, вес 0) ────────────────────
+    // Эти вопросы выглядят нейтрально, но выявляют диссимуляцию/аггравацию
+    {
+        id: 26, type: 'choice', cluster: 'validity', weight: 0,
+        section: '8. Общая самооценка состояния',
+        text: 'Когда вам советуют «взять себя в руки» или «думать позитивно», что вы чувствуете?',
+        options: [
+            { text: 'Это разумный совет, и мне он иногда помогает', score: 0, flag: 'fake_good' },
+            { text: 'Это бессмысленно — это всё равно что советовать сломанной ноге «просто ходить»', score: 3, flag: null }
+        ]
+    },
+    {
+        id: 27, type: 'freq', cluster: 'validity', weight: 0,
+        text: 'Как давно вы впервые почувствовали, что с вашим эмоциональным состоянием что-то не так?',
+        options: [
+            { text: 'Ничего не не так, всё в норме', score: 0, flag: 'fake_good' },
+            { text: 'Несколько недель назад', score: 1, flag: null },
+            { text: 'Несколько месяцев назад', score: 2, flag: null },
+            { text: 'Более полугода назад', score: 3, flag: null }
+        ]
+    },
+
+    // ── БЛОК 9: ПЕРЕКРЁСТНАЯ ВАЛИДАЦИЯ ───────────────────────────────────
+    // cross_mood: параллельный к вопросу 9 (ощущение обузы) — другими словами
+    {
+        id: 28, type: 'choice', cluster: 'cross_mood', weight: 0,
+        text: 'Какое утверждение точнее описывает то, как вы воспринимаете своё место среди близких людей?',
+        options: [
+            { text: 'Я чувствую себя нужным(ой) и значимым(ой) для близких', score: 0 },
+            { text: 'Мне кажется, что близким было бы лучше или легче без меня', score: 3 }
+        ]
+    },
+    // cross_anh: параллельный к вопросу 4 (ангедония) — другими словами
+    {
+        id: 29, type: 'choice', cluster: 'cross_anh', weight: 0,
+        text: 'Представьте, что вам предлагают заняться вашим любимым хобби или увлечением прямо сейчас. Какова ваша первая реакция?',
+        options: [
+            { text: 'Интерес или желание — мне хочется этим заняться', score: 0 },
+            { text: 'Безразличие или нежелание — даже любимое не вызывает отклика', score: 3 }
+        ]
+    },
+    // cross_temporal: параллельный к вопросу 2 (отдых не помогает)
+    {
+        id: 30, type: 'freq', cluster: 'cross_temporal', weight: 0,
+        text: 'Когда вы просыпаетесь после полноценного ночного сна, каким бывает ваше первое ощущение?',
+        options: [
+            { text: 'Чувствую себя отдохнувшим(ей) и готовым(ой) к дню', score: 0 },
+            { text: 'Немного устал(а), но в целом нормально', score: 1 },
+            { text: 'Усталость почти не прошла', score: 2 },
+            { text: 'Чувствую себя так же или хуже, чем перед сном', score: 3 }
+        ]
+    }
+];
+
+// ============================================================
+// НАСТРОЙКИ УРОВНЕЙ РЕЗУЛЬТАТА
+// ============================================================
+const levels = [
+    {
+        level: 0, cls: 'level-0',
+        name: 'Признаки депрессии не выявлены',
+        desc: 'Ваши ответы не указывают на наличие клинической депрессии. Вероятно, вы переживаете обычную усталость или временный стресс. Это нормально и, как правило, проходит после отдыха и восстановления ресурсов.',
+        recs: [
+            'Уделите внимание качественному сну и режиму дня',
+            'Найдите время для занятий, которые приносят радость',
+            'Ограничьте источники хронического стресса',
+            'Повторите тест через 2–3 недели, если состояние не улучшается'
+        ]
+    },
+    {
+        level: 1, cls: 'level-1',
+        name: 'Лёгкая депрессия / субдепрессивное состояние',
+        desc: 'Ваши ответы указывают на ряд симптомов, характерных для лёгкой депрессии. Это серьёзный сигнал, который не стоит игнорировать. При этом состояние хорошо поддаётся коррекции на ранних стадиях.',
+        recs: [
+            'Обратитесь к психологу или психотерапевту для консультации',
+            'Расскажите о своём состоянии близкому человеку, которому доверяете',
+            'Регулярная физическая активность доказанно улучшает настроение',
+            'Ограничьте алкоголь и другие вещества, ухудшающие состояние',
+            'Если через 2 недели лучше не становится — обратитесь к врачу'
+        ]
+    },
+    {
+        level: 2, cls: 'level-2',
+        name: 'Умеренная депрессия',
+        desc: 'Ваши ответы свидетельствуют об умеренно выраженной депрессии. Это состояние значительно влияет на качество жизни и требует профессиональной помощи. Самостоятельно справиться на этом уровне крайне сложно.',
+        recs: [
+            'Запишитесь к психиатру или психотерапевту как можно скорее',
+            'Не откладывайте обращение — это медицинская ситуация',
+            'Сообщите кому-то из близких о своём состоянии',
+            'Избегайте важных жизненных решений в этот период',
+            'Помните: депрессия успешно лечится, большинство людей выздоравливают'
+        ]
+    },
+    {
+        level: 3, cls: 'level-3',
+        name: 'Тяжёлая депрессия',
+        desc: 'Ваши ответы указывают на тяжёлую депрессию. Это серьёзное медицинское состояние, требующее незамедлительного обращения к специалисту. При тяжёлой депрессии нейробиологические изменения делают самостоятельный выход практически невозможным без медицинской помощи.',
+        recs: [
+            'Обратитесь к психиатру в ближайшие дни — это неотложная ситуация',
+            'Попросите близкого человека помочь вам добраться до врача',
+            'Телефон доверия: 8-800-2000-122 (бесплатно, круглосуточно)',
+            'Не оставайтесь наедине со своим состоянием',
+            'Лечение (медикаментозное и психотерапевтическое) эффективно даже при тяжёлой депрессии'
+        ]
+    },
+    {
+        level: 4, cls: 'level-4',
+        name: 'Крайне тяжёлая депрессия / кризисное состояние',
+        desc: 'Ваши ответы указывают на крайне тяжёлое состояние. Это медицинский кризис. Пожалуйста, не оставайтесь одни и немедленно обратитесь за помощью. Вы заслуживаете помощи — и вам могут помочь.',
+        recs: [
+            'Позвоните прямо сейчас: 8-800-2000-122 (бесплатно, круглосуточно)',
+            'Обратитесь в скорую помощь или психиатрическую службу',
+            'Попросите кого-то находиться рядом с вами',
+            'Если есть мысли о причинении себе вреда — сообщите об этом врачу или близким немедленно'
+        ]
+    }
+];
+
+// Цвета кластеров для графика
+const clusterColors = {
+    temporal:  '#3498db',
+    anhedonia: '#9b59b6',
+    mood:      '#e74c3c',
+    cognitive: '#e67e22',
+    somatic:   '#1abc9c',
+    social:    '#f39c12',
+    suicide:   '#922b21'
+};
+
+const clusterLabels = {
+    temporal:  'Длительность / динамика',
+    anhedonia: 'Ангедония (потеря удовольствия)',
+    mood:      'Эмоциональное состояние',
+    cognitive: 'Мышление и восприятие',
+    somatic:   'Физические симптомы',
+    social:    'Социальное функционирование',
+    suicide:   'Мысли о жизни и смерти'
+};
+
+// ============================================================
+// СОСТОЯНИЕ И РЕНДЕР
+// ============================================================
+const state = {};
+const TOTAL_Q = questionBank.length;
+let answeredCount = 0;
+
+function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function renderTest() {
+    const form = document.getElementById('testForm');
+    let html = '';
+    let lastSection = '';
+
+    questionBank.forEach(q => {
+        // Инициализация состояния
+        state[q.id] = {
+            answered: false,
+            score: 0,
+            flag: null,
+            cluster: q.cluster,
+            weight: q.weight
+        };
+
+        // Слайдер считается отвеченным сразу (значение 0 по умолчанию)
+        if (q.type === 'slider') {
+            state[q.id].answered = true;
+            answeredCount++;
+        }
+
+        // Заголовок секции
+        if (q.section && q.section !== lastSection) {
+            html += `<div class="section-title">${q.section}</div>`;
+            lastSection = q.section;
+        }
+
+        // Обёртка вопроса
+        const sensitiveClass = q.sensitive ? ' sensitive' : '';
+        html += `<div class="question-block${sensitiveClass}" id="qb-${q.id}">`;
+        if (q.sensitive) html += `<span class="sensitive-label">⚠ Важный вопрос</span>`;
+
+        html += `<div class="question-header">
+            <span class="question-number">${q.id}</span>
+            <div class="question-text">${q.text}</div>
+        </div>`;
+        if (q.note) html += `<div class="question-note">${q.note}</div>`;
+
+        // Тип вопроса
+        if (q.type === 'freq') {
+            html += `<div class="options-row">`;
+            q.options.forEach(opt => {
+                html += `<button type="button" class="opt-btn"
+                    data-qid="${q.id}"
+                    data-score="${opt.score}"
+                    data-flag="${opt.flag || ''}">${opt.text}</button>`;
+            });
+            html += `</div>`;
+        }
+        else if (q.type === 'choice') {
+            const shuffled = shuffleArray(q.options);
+            html += `<div class="options-row">`;
+            shuffled.forEach(opt => {
+                html += `<button type="button" class="opt-btn"
+                    data-qid="${q.id}"
+                    data-score="${opt.score}"
+                    data-flag="${opt.flag || ''}">${opt.text}</button>`;
+            });
+            html += `</div>`;
+        }
+        else if (q.type === 'slider') {
+            const labels = q.sliderLabels || ['0 — Норма', '10 — Максимум'];
+            html += `<div class="slider-container">
+                <div class="slider-value" id="slider-val-${q.id}">0 / 10</div>
+                <input type="range" min="0" max="10" value="0"
+                    data-qid="${q.id}"
+                    oninput="updateSlider(this)">
+                <div class="slider-labels">
+                    <span>${labels[0]}</span>
+                    <span>${labels[1]}</span>
+                </div>
+            </div>`;
+        }
+
+        html += `</div>`; // question-block
+    });
+
+    form.innerHTML = html;
+    updateProgress();
+
+    // Навешиваем слушатели на кнопки
+    document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', handleBtnClick);
+    });
+}
+
+function updateSlider(elem) {
+    const qid = elem.dataset.qid;
+    const val = parseInt(elem.value);
+    document.getElementById(`slider-val-${qid}`).innerText = `${val} / 10`;
+    // Нормализация: 0–10 → 0.0–3.0
+    state[qid].score = (val / 10) * 3;
+    document.getElementById(`qb-${qid}`).classList.add('answered');
+}
+
+function handleBtnClick(e) {
+    const btn = e.target;
+    const qid = btn.dataset.qid;
+    const score = parseFloat(btn.dataset.score);
+    const flag = btn.dataset.flag || null;
+
+    // Снимаем выделение со всех кнопок блока
+    document.querySelectorAll(`.opt-btn[data-qid="${qid}"]`).forEach((b, i) => {
+        b.className = 'opt-btn';
+    });
+
+    // Цветовая индикация по значению (для freq)
+    // Для choice тоже применим, просто 0 или 3
+    const scoreClass = score === 0 ? 'sel-0' : score === 1 ? 'sel-1' : score === 2 ? 'sel-2' : 'sel-3';
+    btn.classList.add(scoreClass);
+
+    const block = document.getElementById(`qb-${qid}`);
+    block.classList.add('answered');
+
+    if (!state[qid].answered) {
+        answeredCount++;
+        state[qid].answered = true;
+    }
+
+    state[qid].score = score;
+    state[qid].flag  = flag || null;
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const pct = Math.round((answeredCount / TOTAL_Q) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').innerText = `Отвечено: ${answeredCount} / ${TOTAL_Q}`;
+    document.getElementById('submitBtn').disabled = (answeredCount < TOTAL_Q);
+}
+
+// ============================================================
+// РАСЧЁТ РЕЗУЛЬТАТОВ
+// ============================================================
+function calculateResults() {
+    // Блокируем повторный клик
+    document.getElementById('submitBtn').disabled = true;
+
+    // --- 1. Сбор данных ---
+    let weightedTotal = 0;
+    let maxWeightedTotal = 0;
+    const flags = [];
+    const clusterScores = {};
+    const clusterMaxScores = {};
+
+    questionBank.forEach(q => {
+        const ans = state[q.id];
+        if (ans.flag) flags.push(ans.flag);
+
+        // Только «содержательные» кластеры идут в счёт
+        const isScoringCluster = !['validity', 'cross_mood', 'cross_anh', 'cross_temporal'].includes(q.cluster);
+
+        if (isScoringCluster) {
+            const weighted = ans.score * q.weight;
+            const maxWeighted = 3 * q.weight;
+            weightedTotal    += weighted;
+            maxWeightedTotal += maxWeighted;
+
+            clusterScores[q.cluster]    = (clusterScores[q.cluster]    || 0) + ans.score;
+            clusterMaxScores[q.cluster] = (clusterMaxScores[q.cluster] || 0) + 3;
+        }
+    });
+
+    // --- 2. Шкала достоверности ---
+    let validityHtml = '';
+    const fakeGoodCount = flags.filter(f => f === 'fake_good').length;
+
+    if (fakeGoodCount >= 2) {
+        validityHtml += `<div class="validity-warning">
+            <strong>⚠ Шкала достоверности:</strong> Выявлена устойчивая тенденция к сокрытию симптомов (диссимуляция).
+            Возможно, вы склонны преуменьшать тяжесть своего состояния. Реальный уровень может быть выше.
+        </div>`;
+    }
+    if (flags.includes('fake_bad')) {
+        validityHtml += `<div class="validity-warning">
+            <strong>⚠ Шкала достоверности:</strong> Выявлена тенденция к преувеличению симптомов (аггравация).
+            Результат может быть несколько завышен.
+        </div>`;
+    }
+    document.getElementById('validityBlock').innerHTML = validityHtml;
+
+    // --- 3. Перекрёстная валидация ---
+    let crossHtml = '';
+
+    // Пара А: вопрос 9 (mood: обуза) vs вопрос 28 (cross_mood: нужность)
+    // cross_mood: score 0 = "нужный", score 3 = "обуза"
+    // q9: score 0 = не ощущаю себя обузой ... score 3 = убеждён(а) что обуза
+    // Инвертируем cross_mood: если 0 выбрано ("нужен") → эквивалент 0 по q9
+    //                         если 3 выбрано ("обуза") → эквивалент 3 по q9
+    const q9score  = state[9].score;
+    const q28score = state[28].score; // 0 = нужный (норма), 3 = обуза
+    // q28 уже в той же ориентации
+    if (Math.abs(q9score - q28score) >= 2) {
+        crossHtml += `<div class="cross-flag">
+            <strong>⚡ Противоречие в ответах:</strong> Ваши ответы о восприятии себя среди близких людей расходятся.
+            Это может указывать на нестабильность самооценки или невнимательность при ответе.
+        </div>`;
+    }
+
+    // Пара Б: вопрос 4 (anhedonia) vs вопрос 29 (cross_anh)
+    const q4score  = state[4].score;
+    const q29score = state[29].score; // 0 = интерес, 3 = безразличие — та же ориентация
+    if (Math.abs(q4score - q29score) >= 2) {
+        crossHtml += `<div class="cross-flag">
+            <strong>⚡ Противоречие в ответах:</strong> Ваши ответы об интересе к любимым занятиям расходятся между собой.
+            Возможно, состояние нестабильно в течение дня, или один из ответов был дан без должного внимания.
+        </div>`;
+    }
+
+    // Пара В: вопрос 2 (temporal: отдых не помогает) vs вопрос 30 (cross_temporal: сон не восстанавливает)
+    const q2score  = state[2].score;
+    const q30score = state[30].score; // та же ориентация
+    if (Math.abs(q2score - q30score) >= 2) {
+        crossHtml += `<div class="cross-flag">
+            <strong>⚡ Противоречие в ответах:</strong> Ваши ответы о восстановительной функции сна и отдыха расходятся.
+            Рекомендуем обратить на это внимание при разговоре со специалистом.
+        </div>`;
+    }
+
+    document.getElementById('crossCheckBlock').innerHTML = crossHtml;
+
+    // --- 4. Суицидальный флаг ---
+    const hasActiveSuicide = flags.includes('active');
+    const hasPassiveSuicide = flags.includes('passive');
+    if (hasActiveSuicide || hasPassiveSuicide) {
+        document.getElementById('suicideAlert').style.display = 'block';
+    }
+
+    // --- 5. Взвешенный процент тяжести ---
+    let severityPct = (weightedTotal / maxWeightedTotal) * 100;
+
+    // Коррекция на диссимуляцию
+    if (fakeGoodCount >= 2) severityPct *= 1.15; // Если скрывает симптомы — поднимаем на 15%
+    if (flags.includes('fake_bad')) severityPct *= 0.9;
+    severityPct = Math.min(severityPct, 100);
+    severityPct = Math.max(severityPct, 0);
+
+    // --- 6. Принудительный максимум при активном суициде ---
+    let levelData;
+    if (hasActiveSuicide) {
+        levelData = levels[4];
+    } else {
+        if      (severityPct < 20) levelData = levels[0];
+        else if (severityPct < 40) levelData = levels[1];
+        else if (severityPct < 60) levelData = levels[2];
+        else if (severityPct < 80) levelData = levels[3];
+        else                       levelData = levels[4];
+    }
+
+    // --- 7. Отрисовка ---
+    const resultSection = document.getElementById('resultSection');
+    resultSection.style.display = 'block';
+    setTimeout(() => {
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+
+    // Шкала
+    document.getElementById('scoreDisplay').textContent = severityPct.toFixed(1);
+    setTimeout(() => {
+        document.getElementById('scalePointer').style.left = Math.min(severityPct, 97) + '%';
+    }, 300);
+
+    // Карточка результата
+    document.getElementById('resultCard').innerHTML = `
+        <div class="result-card ${levelData.cls}">
+            <div class="result-level-name">${levelData.name}</div>
+            <div class="result-description">${levelData.desc}</div>
+        </div>
+    `;
+
+    // Рекомендации
+    const recsList = document.getElementById('recsList');
+    recsList.innerHTML = levelData.recs.map(r => `<li>${r}</li>`).join('');
+    document.getElementById('recommendationsBlock').style.display = 'block';
+
+    // Профиль кластеров
+    let catHtml = '';
+    const scoringClusters = ['temporal','anhedonia','mood','cognitive','somatic','social','suicide'];
+    scoringClusters.forEach(cl => {
+        if (clusterScores[cl] !== undefined) {
+            const pct = (clusterScores[cl] / clusterMaxScores[cl]) * 100;
+            const color = clusterColors[cl] || '#3498db';
+            catHtml += `
+                <div class="cat-row">
+                    <div class="cat-name">${clusterLabels[cl]}</div>
+                    <div class="cat-bar-bg">
+                        <div class="cat-bar-fill" style="background: ${color};" data-target="${pct.toFixed(0)}"></div>
+                    </div>
+                    <div class="cat-score-label">${pct.toFixed(0)}%</div>
+                </div>`;
+        }
+    });
+    document.getElementById('categoriesBreakdown').innerHTML = catHtml;
+
+    setTimeout(() => {
+        document.querySelectorAll('.cat-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.target + '%';
+        });
+    }, 500);
+}
+
+// ============================================================
+// РЕСТАРТ
+// ============================================================
+function restartTest() {
+    // Сброс состояния
+    answeredCount = 0;
+    for (const key in state) delete state[key];
+
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('suicideAlert').style.display = 'none';
+    document.getElementById('validityBlock').innerHTML = '';
+    document.getElementById('crossCheckBlock').innerHTML = '';
+    document.getElementById('scalePointer').style.left = '0%';
+    document.getElementById('recommendationsBlock').style.display = 'none';
+
+    // Перерисовываем тест (с новым перемешиванием choice-вопросов)
+    renderTest();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Старт
+renderTest();
+</script>
+</body>
+</html>
